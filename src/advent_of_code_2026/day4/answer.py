@@ -29,20 +29,33 @@ def is_valid(data: str, size: int) -> bool:
         if not can_fit(candidate, substring):
             return False
 
-    print(f"Candidate = {candidate}")
+    # print(f"Candidate = {candidate}")
     return True
 
 
-def main() -> int:
-    data = get_input(__file__)
+def part1(data: str):
     result = 0
     for _line_number, line in enumerate(data.splitlines()):
         for size in range(1, len(line) + 1):
             if is_valid(line, size):
-                print(f"{_line_number}: {line}, {size}")
+                # print(f"{_line_number}: {line}, {size}")
                 result += size
                 break
-    print("Result =", result)
+    print("Part 1 result =", result)  # 8057
+
+
+def part2(data: str):
+    new_data = "".join(data.split())
+    for size in range(1, len(new_data) + 1):
+        if is_valid(new_data, size):
+            print("Part 2 result =", size)  # 1921
+            break
+
+
+def main() -> int:
+    data = get_input(__file__)
+    part1(data)
+    part2(data)
 
     return 0
 
