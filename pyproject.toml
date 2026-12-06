@@ -7,7 +7,9 @@ authors = [
     { name = "PokkaKiyo", email = "31039465+PokkaKiyo@users.noreply.github.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "numpy==2.5.5",
+]
 
 [project.scripts]
 advent-of-code-2026 = "advent_of_code_2026:main"
